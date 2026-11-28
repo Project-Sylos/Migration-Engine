@@ -127,7 +127,9 @@ func CompleteDeleteTask(q *queue.Queue, task *queue.TaskBase, executionDelta tim
 func FailDeleteTask(q *queue.Queue, task *queue.TaskBase, executionDelta time.Duration) {
 	q.RecordExecutionTime(executionDelta)
 	maxRetries := q.MaxRetries()
-	if task.UserCancelRequested {
+	if task.UserCancelRequested || task.UserCancelHard || q.WasUserCancelled(task.ID) {
+		q.MarkUserCancelled(task.ID)
+		task.UserCancelRequested = true
 		if task.LastError == "" {
 			task.LastError = "cancelled by user"
 		}
@@ -136,8 +138,13 @@ func FailDeleteTask(q *queue.Queue, task *queue.TaskBase, executionDelta time.Du
 	task.Attempts++
 
 	if task.Attempts < maxRetries {
-		requeueForRetry(q, task)
-		return
+		if requeueForRetry(q, task) {
+			return
+		}
+		if !(task.UserCancelRequested || task.UserCancelHard || q.WasUserCancelled(task.ID)) {
+			return
+		}
+		task.Attempts = maxRetries
 	}
 
 	database := beginTerminalFailure(q, task)

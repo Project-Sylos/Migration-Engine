@@ -247,6 +247,10 @@ func beginTerminalSuccess(q *queue.Queue, task *queue.TaskBase, executionDelta t
 // requeueForRetry unlocks the task, drops its lease, and re-enqueues it for another
 // attempt. It reports whether the queue accepted it.
 func requeueForRetry(q *queue.Queue, task *queue.TaskBase) bool {
+	if task != nil && (task.UserCancelRequested || task.UserCancelHard || q.WasUserCancelled(task.ID)) {
+		q.MarkUserCancelled(task.ID)
+		return false
+	}
 	task.Locked = false
 	q.RemoveInProgress(task.ID)
 	return q.Add(task)

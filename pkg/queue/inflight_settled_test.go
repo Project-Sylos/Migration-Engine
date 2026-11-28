@@ -107,6 +107,35 @@ func TestRequestUserCancelArmsLease(t *testing.T) {
 	}
 }
 
+func TestUserCancelBlocksReAddSameSession(t *testing.T) {
+	q := NewQueue("src", 3, 1, nil, nil)
+	q.SetMode(QueueModeTraversal)
+	task := &TaskBase{
+		ID:          "c2",
+		Type:        TaskTypeSrcTraversal,
+		DisplayPath: "/x",
+		Round:       1,
+		Folder:      types.Folder{ServiceID: "x", DisplayName: "x", Type: types.NodeTypeFolder},
+	}
+	q.AddInProgress("c2", task)
+	if !q.RequestUserCancel("c2") {
+		t.Fatal("cancel")
+	}
+	if !q.WasUserCancelled("c2") {
+		t.Fatal("expected session cancel mark")
+	}
+	retry := &TaskBase{
+		ID:          "c2",
+		Type:        TaskTypeSrcTraversal,
+		DisplayPath: "/x",
+		Round:       1,
+		Folder:      types.Folder{ServiceID: "x", DisplayName: "x", Type: types.NodeTypeFolder},
+	}
+	if q.Add(retry) {
+		t.Fatal("cancelled node must not re-enter pending buffer")
+	}
+}
+
 func TestForceAbortInFlightLeaseClearsBeforeWorkerReplace(t *testing.T) {
 	q := NewQueue("src", 3, 1, nil, nil)
 	q.SetMode(QueueModeTraversal)

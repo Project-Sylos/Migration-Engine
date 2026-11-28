@@ -177,6 +177,8 @@ type Queue struct {
 	state              QueueState          // Lifecycle state (running/paused/stopped/completed/waiting)
 	inProgress         map[string]inFlight // Tasks currently being executed (keyed by node ID)
 	leaseEpochSeq      uint64              // monotonic epoch counter for leases
+	// userCancelled blocks re-Add / re-lease for Progress Monitor cancels for this run.
+	userCancelled map[string]struct{}
 	// One-poll Working-on window: prior active ids + terminal outcomes for leavers.
 	lastSentActive map[string]settledHint
 	recentOutcomes map[string]settledOutcome

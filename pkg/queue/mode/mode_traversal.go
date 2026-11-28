@@ -490,7 +490,9 @@ func FailTraversalTask(q *queue.Queue, task *queue.TaskBase, executionDelta time
 		}
 	}
 
-	if task.UserCancelRequested || task.UserCancelHard {
+	if task.UserCancelRequested || task.UserCancelHard || q.WasUserCancelled(nodeID) {
+		q.MarkUserCancelled(nodeID)
+		task.UserCancelRequested = true
 		if task.LastError == "" {
 			task.LastError = "cancelled by user"
 		}
@@ -504,27 +506,31 @@ func FailTraversalTask(q *queue.Queue, task *queue.TaskBase, executionDelta time
 		task.Attempts = maxRetries
 	}
 
-	// Check if we should retry
+	// Check if we should retry. User-cancel suppress makes Add reject; fall through.
 	if task.Attempts < maxRetries {
 		task.Locked = false
 		q.RemoveInProgress(nodeID)
-		if !q.Add(task) {
+		if q.Add(task) {
+			if logservice.LS != nil {
+				err := logservice.LS.Log("debug",
+					fmt.Sprintf("Retrying task: id=%s path=%s round=%d attempt=%d/%d",
+						nodeID, task.DisplayPath, currentRound, task.Attempts, maxRetries),
+					"queue", q.Name(), q.Name())
+				if err != nil {
+					fmt.Println("error logging", err)
+				}
+			}
+			return
+		}
+		if !(task.UserCancelRequested || task.UserCancelHard || q.WasUserCancelled(nodeID)) {
 			if logservice.LS != nil {
 				_ = logservice.LS.Log("error",
 					fmt.Sprintf("retry re-enqueue rejected for %s (id=%s) - task lost", task.DisplayPath, nodeID),
 					"queue", q.Name(), q.Name())
 			}
+			return
 		}
-		if logservice.LS != nil {
-			err := logservice.LS.Log("debug",
-				fmt.Sprintf("Retrying task: id=%s path=%s round=%d attempt=%d/%d",
-					nodeID, task.DisplayPath, currentRound, task.Attempts, maxRetries),
-				"queue", q.Name(), q.Name())
-			if err != nil {
-				fmt.Println("error logging", err)
-			}
-		}
-		return // Will retry
+		task.Attempts = maxRetries
 	}
 
 	// Max retries reached - task is truly done

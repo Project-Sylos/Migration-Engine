@@ -48,11 +48,12 @@ func abandonLeasedGroup(q *queue.Queue, tasks []*queue.TaskBase) {
 		if task == nil || !q.HasInProgress(task.ID) {
 			continue
 		}
-		// Stall / user hard-cancel already force-failed (or is about to). Do not
-		// requeue: workerCtx cancel otherwise looks like scale-down abandon.
-		if task.UserCancelHard || task.UserCancelRequested {
-			task.Locked = false
-			q.RemoveInProgress(task.ID)
+		// Stall / user cancel must never look like scale-down abandon (requeue).
+		if task.UserCancelHard || task.UserCancelRequested || q.WasUserCancelled(task.ID) {
+			q.MarkUserCancelled(task.ID)
+			if q.HasInProgress(task.ID) {
+				q.ForceAbortInFlightLease(task.ID, "cancelled by user")
+			}
 			continue
 		}
 		task.Locked = false

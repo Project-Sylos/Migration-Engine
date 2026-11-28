@@ -94,6 +94,8 @@ func (q *Queue) RequestUserCancel(nodeID string) bool {
 	mode := q.mode
 	q.mu.Unlock()
 
+	q.MarkUserCancelled(nodeID)
+
 	if already {
 		return true
 	}
@@ -127,7 +129,9 @@ func (q *Queue) hardDropLease(task *TaskBase, lastError string) {
 	if q == nil || task == nil || task.ID == "" || !q.HasInProgress(task.ID) {
 		return
 	}
+	q.MarkUserCancelled(task.ID)
 	task.UserCancelHard = true
+	task.UserCancelRequested = true
 	if lastError != "" {
 		task.LastError = lastError
 	} else if task.LastError == "" {

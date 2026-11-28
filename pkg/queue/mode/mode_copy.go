@@ -326,7 +326,9 @@ func FailCopyTask(q *queue.Queue, task *queue.TaskBase, executionDelta time.Dura
 	logQueue(q, "debug", fmt.Sprintf("Failing copy task: id=%s path=%s round=%d pass=%d attempts=%d maxRetries=%d",
 		nodeID, task.DisplayPath, currentRound, task.CopyPass, task.Attempts, maxRetries))
 
-	if task.UserCancelRequested {
+	if task.UserCancelRequested || task.UserCancelHard || q.WasUserCancelled(nodeID) {
+		q.MarkUserCancelled(nodeID)
+		task.UserCancelRequested = true
 		if task.LastError == "" {
 			task.LastError = "cancelled by user"
 		}
@@ -341,13 +343,18 @@ func FailCopyTask(q *queue.Queue, task *queue.TaskBase, executionDelta time.Dura
 		task.Attempts = maxRetries
 	}
 
-	// Retry: re-enqueue to memory, DON'T write to DB (stays as in-progress)
+	// Retry: re-enqueue to memory, DON'T write to DB (stays as in-progress).
+	// User-cancel suppress makes Add reject; fall through to permanent failure.
 	if task.Attempts < maxRetries {
-		if !requeueForRetry(q, task) {
-			logQueue(q, "error", fmt.Sprintf("retry re-enqueue rejected for %s (id=%s) - task lost", task.DisplayPath, nodeID))
+		if requeueForRetry(q, task) {
+			logQueue(q, "debug", fmt.Sprintf("Copy task will retry: path=%s attempts=%d", task.DisplayPath, task.Attempts))
+			return
 		}
-		logQueue(q, "debug", fmt.Sprintf("Copy task will retry: path=%s attempts=%d", task.DisplayPath, task.Attempts))
-		return
+		if !(task.UserCancelRequested || task.UserCancelHard || q.WasUserCancelled(nodeID)) {
+			logQueue(q, "error", fmt.Sprintf("retry re-enqueue rejected for %s (id=%s) - task lost", task.DisplayPath, nodeID))
+			return
+		}
+		task.Attempts = maxRetries
 	}
 
 	// Max retries exceeded - permanent failure

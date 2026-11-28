@@ -23,13 +23,11 @@ type InFlightTask struct {
 	BytesTotal int64  `json:"bytesTotal,omitempty"`
 }
 
-// InFlightSnapshot returns up to limit leased tasks without touching Badger.
+// InFlightSnapshot returns leased tasks without touching Badger.
+// limit <= 0 means all in-progress leases (Working-on / soft-stop drain must match).
 func (q *Queue) InFlightSnapshot(limit int) []InFlightTask {
 	if q == nil {
 		return nil
-	}
-	if limit <= 0 {
-		limit = 32
 	}
 	q.mu.RLock()
 	defer q.mu.RUnlock()
@@ -76,7 +74,7 @@ func (q *Queue) InFlightSnapshot(limit int) []InFlightTask {
 	sort.Slice(out, func(i, j int) bool {
 		return out[i].LeaseAgeMs > out[j].LeaseAgeMs
 	})
-	if len(out) > limit {
+	if limit > 0 && len(out) > limit {
 		out = out[:limit]
 	}
 	return out

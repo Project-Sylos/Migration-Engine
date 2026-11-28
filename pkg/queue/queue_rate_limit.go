@@ -229,6 +229,15 @@ func IsNonRetryableTraversalError(errMsg string) bool {
 // yieldTaskOnRateLimit returns a leased task to the pending buffer without incrementing attempts.
 func (q *Queue) yieldTaskOnRateLimit(task *TaskBase, executionDelta time.Duration) {
 	q.RecordExecutionTime(executionDelta)
+	if task != nil && (task.UserCancelRequested || task.UserCancelHard || q.WasUserCancelled(task.ID)) {
+		q.MarkUserCancelled(task.ID)
+		task.UserCancelRequested = true
+		if task.LastError == "" {
+			task.LastError = "cancelled by user"
+		}
+		q.ReportTaskResult(task, TaskExecutionResultFailed)
+		return
+	}
 	nodeID := task.ID
 	task.Locked = false
 	q.RemoveInProgress(nodeID)

@@ -828,7 +828,7 @@ func (o *QueueObserver) pollQueue(queueName string, q *queue.Queue) *ExternalQue
 	if queueName == "copy" || queueName == "delete" {
 		metric.CopyPass = q.GetCopyPass()
 	}
-	metric.ActiveTasks, metric.RecentlySettled = q.SnapshotSettledWindow(24)
+	metric.ActiveTasks, metric.RecentlySettled = q.SnapshotSettledWindow(0)
 
 	srcUntil, dstUntil := q.RateLimitedUntilSides()
 	metric.RateLimitedUntilSrc, metric.RateLimitedRemainingMsSrc = formatActiveRateLimit(srcUntil, now)

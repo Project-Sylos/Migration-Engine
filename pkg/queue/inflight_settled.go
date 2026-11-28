@@ -90,9 +90,7 @@ func (q *Queue) SnapshotSettledWindow(limit int) (active []InFlightTask, settled
 	if q == nil {
 		return nil, nil
 	}
-	if limit <= 0 {
-		limit = 32
-	}
+	// limit <= 0: full lease set so Working-on matches soft-stop "Finishing N".
 	active = q.InFlightSnapshot(limit)
 
 	activeIDs := make(map[string]struct{}, len(active))

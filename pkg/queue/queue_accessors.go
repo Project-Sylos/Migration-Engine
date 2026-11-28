@@ -1228,6 +1228,31 @@ func (q *Queue) recordDequeueSkip(reason string, currentRound int) {
 	}
 }
 
+// MarkUserCancelled records a Progress Monitor cancel so this node cannot be
+// re-added or re-leased for the rest of the run (same-session suppress).
+func (q *Queue) MarkUserCancelled(nodeID string) {
+	if q == nil || nodeID == "" {
+		return
+	}
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	if q.userCancelled == nil {
+		q.userCancelled = make(map[string]struct{})
+	}
+	q.userCancelled[nodeID] = struct{}{}
+}
+
+// WasUserCancelled reports whether nodeID was cancelled this run.
+func (q *Queue) WasUserCancelled(nodeID string) bool {
+	if q == nil || nodeID == "" {
+		return false
+	}
+	q.mu.RLock()
+	defer q.mu.RUnlock()
+	_, ok := q.userCancelled[nodeID]
+	return ok
+}
+
 // Add enqueues a task into the pending buffer. Returns false if task is nil, has empty ID, or is already in progress.
 func (q *Queue) Add(task *TaskBase) bool {
 	if task == nil {
@@ -1252,6 +1277,9 @@ func (q *Queue) Add(task *TaskBase) bool {
 	q.mu.Lock()
 	defer q.mu.Unlock()
 
+	if _, cancelled := q.userCancelled[nodeID]; cancelled {
+		return false
+	}
 	if _, exists := q.inProgress[nodeID]; exists {
 		return false
 	}
@@ -1292,11 +1320,15 @@ func (q *Queue) dequeuePending() *TaskBase {
 		currentRound := q.round
 		// Check if already in progress
 		_, inProgress := q.inProgress[nodeID]
+		_, cancelled := q.userCancelled[nodeID]
 		q.mu.Unlock()
 
 		// Lease tasks even when task.Round < queue round (buffered work from before round advance).
 		if inProgress {
 			q.recordDequeueSkip("already_in_progress", currentRound)
+			continue
+		}
+		if cancelled {
 			continue
 		}
 
