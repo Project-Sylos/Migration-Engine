@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 func TestUpdateGPLIssueWithAction_Rename(t *testing.T) {

@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // UpdateNodeGPLState writes SRC node gpl_state JSON in Badger.

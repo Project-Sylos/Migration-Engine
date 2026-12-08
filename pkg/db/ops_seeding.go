@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // SeedRootNode writes a depth-0 root to Badger (no Duck catalog).

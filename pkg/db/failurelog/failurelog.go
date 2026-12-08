@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 
 	"github.com/google/uuid"
 )

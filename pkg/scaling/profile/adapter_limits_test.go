@@ -6,9 +6,9 @@ package profile
 import (
 	"testing"
 
-	localfs "codeberg.org/Sylos/Sylos-FS/pkg/fs/local"
-	spectrafs "codeberg.org/Sylos/Sylos-FS/pkg/fs/spectra"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	localfs "github.com/Project-Sylos/Sylos-FS/pkg/fs/local"
+	spectrafs "github.com/Project-Sylos/Sylos-FS/pkg/fs/spectra"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 type stubAdapter struct{ fstypes.FSAdapter }

@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Migration-Engine/pkg/tests/sftptest"
-	"codeberg.org/Sylos/Sylos-FS/pkg/cloud"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/tests/sftptest"
+	"github.com/Project-Sylos/Sylos-FS/pkg/cloud"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // SetupSftpCopyTest assembles SFTP adapters for copy integration tests.

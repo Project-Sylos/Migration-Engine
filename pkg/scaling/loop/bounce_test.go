@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/softcap"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/softcap"
 )
 
 func TestNoteSoftCapThrottleRatchetsProbeBounce(t *testing.T) {

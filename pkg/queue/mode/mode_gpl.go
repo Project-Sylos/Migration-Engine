@@ -4,13 +4,13 @@
 package mode
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 	"fmt"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/pull"
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/pull"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
 )
 
 // PullGPLTasks pulls nodes with gpl_status=pending at the current depth (BFS cascade).

@@ -4,10 +4,10 @@ import (
 	"encoding/json"
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 func TestEnsureSiblingCollisionIssuesJSON_InjectsDetail(t *testing.T) {

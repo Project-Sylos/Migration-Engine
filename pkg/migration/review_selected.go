@@ -4,8 +4,8 @@
 package migration
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
 )
 
 // reviewSelectedSpec chooses copy vs delete and pending vs eligible for Path Review

@@ -6,8 +6,8 @@ package queue
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 func TestChildResultToNodeState_usesIDPath(t *testing.T) {

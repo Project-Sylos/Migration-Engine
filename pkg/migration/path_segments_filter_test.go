@@ -6,8 +6,8 @@ package migration
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/review"
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/review"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
 )
 
 func TestSearchRequestToReviewFilterPathSegmentsOrder(t *testing.T) {

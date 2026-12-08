@@ -6,7 +6,7 @@ package db
 import (
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // SealBufferOptions configures the seal buffer. Zero value uses defaults.

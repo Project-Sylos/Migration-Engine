@@ -6,7 +6,7 @@ package db
 import (
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // ComposeDisplayPath builds a user-visible path from ancestor name columns.

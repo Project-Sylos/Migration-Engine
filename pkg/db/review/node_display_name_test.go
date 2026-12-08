@@ -6,7 +6,7 @@ package review
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 // dst_nodes.path mirrors the SRC display path even when the destination was created under a

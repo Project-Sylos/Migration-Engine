@@ -8,8 +8,8 @@ import (
 	"os"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Migration-Engine/pkg/tests/traversal/shared"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/tests/traversal/shared"
 )
 
 func main() {

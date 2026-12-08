@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 // User-cancel grace before hard-cancelling the lease context.

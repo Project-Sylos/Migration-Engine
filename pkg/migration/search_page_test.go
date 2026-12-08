@@ -7,7 +7,7 @@ import (
 	"context"
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 func seedFailedSearchFixture(t *testing.T, database *db.DB, n int) {

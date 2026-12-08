@@ -4,8 +4,8 @@
 package migration
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // CancelInFlightResult is the Progress Monitor soft-cancel outcome for a copy-file lease.

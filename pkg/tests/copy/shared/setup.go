@@ -10,12 +10,12 @@ import (
 	"path/filepath"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Spectra/sdk"
-	"codeberg.org/Sylos/Sylos-FS/pkg/fs/local"
-	"codeberg.org/Sylos/Sylos-FS/pkg/fs/spectra"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Spectra/sdk"
+	"github.com/Project-Sylos/Sylos-FS/pkg/fs/local"
+	"github.com/Project-Sylos/Sylos-FS/pkg/fs/spectra"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // isEphemeralMode checks if the Spectra config file specifies ephemeral mode.

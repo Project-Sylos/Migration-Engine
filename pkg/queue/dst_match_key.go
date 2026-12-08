@@ -6,7 +6,7 @@ package queue
 import (
 	"strings"
 
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // DstChildMatchName returns the bare child name used when matching DST listed children to SRC expected children.

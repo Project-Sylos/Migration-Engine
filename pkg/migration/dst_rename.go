@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/pull"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/pull"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // ApplyDSTRename renames the mapped DST node for an accepted gpl_issues row with dst_action=rename.

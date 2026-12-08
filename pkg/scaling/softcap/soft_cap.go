@@ -7,7 +7,7 @@ import (
 	"math"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
 )
 
 const softCapEMAAlpha = 0.5

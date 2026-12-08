@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/filterapply"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/pull"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/review"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/filterapply"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/pull"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/review"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 func TestApplySearchUnexclusionRestoresInheritedSubtree(t *testing.T) {

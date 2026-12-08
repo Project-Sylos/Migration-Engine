@@ -9,16 +9,16 @@ import (
 	"sync"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
-	"codeberg.org/Sylos/Migration-Engine/pkg/memweight"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue/observe"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/backend"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/memory"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/softcap"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/memweight"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue/observe"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/backend"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/memory"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/softcap"
 )
 
 // Autoscaler runs the control loop during a migration.

@@ -6,7 +6,7 @@ package profile
 import (
 	"time"
 
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // FSPerformanceProfile defines starting defaults and bounds for autoscaler knobs.

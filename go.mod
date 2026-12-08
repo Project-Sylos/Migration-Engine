@@ -1,11 +1,11 @@
-module codeberg.org/Sylos/Migration-Engine
+module github.com/Project-Sylos/Migration-Engine
 
 go 1.26.0
 
 require (
-	codeberg.org/Sylos/Spectra v0.2.6
-	codeberg.org/Sylos/Sylos-FS v0.1.6
-	codeberg.org/Sylos/go-path-linter v0.0.0
+	github.com/Project-Sylos/Go-Path-Linter v0.0.0
+	github.com/Project-Sylos/Spectra v0.2.6
+	github.com/Project-Sylos/Sylos-FS v0.1.6
 	github.com/dgraph-io/badger/v4 v4.8.0
 	github.com/google/uuid v1.6.0
 )
@@ -38,7 +38,7 @@ require (
 )
 
 replace (
-	codeberg.org/Sylos/Spectra => ../Spectra
-	codeberg.org/Sylos/Sylos-FS => ../Sylos-FS
-	codeberg.org/Sylos/go-path-linter => ../Go-Path-Linter
+	github.com/Project-Sylos/Go-Path-Linter => ../Go-Path-Linter
+	github.com/Project-Sylos/Spectra => ../Spectra
+	github.com/Project-Sylos/Sylos-FS => ../Sylos-FS
 )

@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling"
-	copyshared "codeberg.org/Sylos/Migration-Engine/pkg/tests/copy/shared"
-	"codeberg.org/Sylos/Migration-Engine/pkg/tests/traversal/shared"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling"
+	copyshared "github.com/Project-Sylos/Migration-Engine/pkg/tests/copy/shared"
+	"github.com/Project-Sylos/Migration-Engine/pkg/tests/traversal/shared"
 )
 
 func main() {

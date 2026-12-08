@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/memory"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/memory"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
 )
 
 const (

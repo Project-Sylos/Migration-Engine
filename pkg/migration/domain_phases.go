@@ -10,10 +10,10 @@ import (
 	"fmt"
 	"slices"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue/observe"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue/observe"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // AddRoots seeds source and destination root tasks into the migration DB.

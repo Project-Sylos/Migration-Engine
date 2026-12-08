@@ -6,7 +6,7 @@ package memory
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
 )
 
 // memoryPressureMaxUsedFraction is the system RAM use ceiling (used/total) before

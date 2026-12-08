@@ -4,11 +4,11 @@
 package migration
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/pull"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/pull"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 func minPendingTraversalFolderDepth(database *db.DB, side string) int {

@@ -11,12 +11,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
-	"codeberg.org/Sylos/Migration-Engine/pkg/memweight"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/memweight"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // RoundInfo tracks statistics and metadata for a specific BFS round.
@@ -577,31 +577,9 @@ func (q *Queue) LeaseGroup(maxN int) []*TaskBase {
 			break
 		}
 
-		for len(out) < maxN {
-			task := q.dequeuePending()
-			if task == nil {
-				break
-			}
-			nodeID := task.ID
-			if nodeID == "" {
-				if logservice.LS != nil {
-					err := logservice.LS.Log("error",
-						"LeaseGroup found task with empty ID - this indicates a bug in ID generation",
-						"queue", q.name, q.name)
-					if err != nil {
-						fmt.Println("error logging", err)
-					}
-				}
-				continue
-			}
-			task.Locked = true
-			task.LeaseTime = time.Now()
-			q.noteLeaseMove(task)
-			q.AddInProgress(nodeID, task)
-			out = append(out, task)
-		}
-
-		if len(out) >= maxN {
+		batch := q.leaseAdmitOnce(maxN - len(out))
+		out = append(out, batch...)
+		if len(out) >= maxN || len(batch) == 0 {
 			break
 		}
 		q.PullTasksIfNeeded(false)
@@ -722,31 +700,18 @@ func (q *Queue) leaseBudgetOnce(opts LeaseBudgetOpts, remainingCap int) []*TaskB
 
 	out := make([]*TaskBase, 0, maxN)
 	var cumBytes int64
-	for len(out) < maxN && len(q.pendingBuff) > 0 {
-		task := q.pendingBuff[0]
-		q.pendingBuff = q.pendingBuff[1:]
-		if task == nil || task.ID == "" {
-			continue
-		}
-		if _, exists := q.inProgress[task.ID]; exists {
-			continue
-		}
-
-		taskSize := int64(0)
-		if useBytes && task.IsFile() {
-			taskSize = task.File.Size
-		}
-
-		task.Locked = true
-		task.LeaseTime = time.Now()
-		q.noteLeaseMove(task)
-		q.addInProgressLocked(task.ID, task, "")
-		out = append(out, task)
-		cumBytes += taskSize
-
-		// Soft ceiling: after each take, if cumulative size > B, stop (allows one overflow).
-		if useBytes && cumBytes > byteBudget {
+	for len(out) < maxN {
+		task := q.popPendingAdmitLocked()
+		if task == nil {
 			break
+		}
+		out = append(out, task)
+		if useBytes && task.IsFile() {
+			cumBytes += task.File.Size
+			// Soft ceiling: after each take, if cumulative size > B, stop (allows one overflow).
+			if cumBytes > byteBudget {
+				break
+			}
 		}
 	}
 	return out
@@ -927,17 +892,18 @@ func (q *Queue) MarkComplete(format string, args ...any) bool {
 	fmt.Printf("\n[%s Queue Complete] Tasks Processed: %d | Children Discovered: %d\n",
 		q.name, totalTasksProcessed, totalChildrenDiscovered)
 
-	q.SetState(QueueStateCompleted)
-
-	// Durability: flush seal buffer so this queue's work is persisted while the peer queue may still run.
-	// CHECKPOINT is deferred to phase end (traversal/retry/copy complete) so one queue finishing first
-	// does not block the other on a global checkpoint.
-	if database := q.Database(); database != nil {
-		if err := database.Flush(context.Background()); err != nil {
-			fmt.Printf("[%s Queue Complete] flush seal buffer: %v\n", q.name, err)
+	// Drain seal before Completed: IsExhausted/phase loops must not observe completion
+	// while status events are still buffered. Same boundary flush as round advance
+	// (not per-task). CHECKPOINT stays deferred to phase finalize.
+	database := q.Database()
+	if database != nil {
+		if err := q.FlushSealAtBoundary("queue complete"); err != nil {
+			return false
 		}
 		q.dropCompletedRoundPending(database, q.GetMode())
 	}
+
+	q.SetState(QueueStateCompleted)
 
 	// Notify coordinator
 	coordinator := q.Coordinator()
@@ -1467,6 +1433,34 @@ func (q *Queue) Run() {
 const flushRetryAttempts = 5
 const flushRetryBackoff = 100 * time.Millisecond
 
+// FlushSealAtBoundary drains the seal buffer at a policy boundary (round advance,
+// pass switch, or queue complete). Retries; returns the last error if all attempts fail.
+func (q *Queue) FlushSealAtBoundary(reason string) error {
+	database := q.Database()
+	if database == nil {
+		return nil
+	}
+	var err error
+	for attempt := 0; attempt < flushRetryAttempts; attempt++ {
+		if attempt > 0 {
+			time.Sleep(flushRetryBackoff)
+		}
+		err = database.Flush(context.Background())
+		if err == nil {
+			return nil
+		}
+		if logservice.LS != nil {
+			_ = logservice.LS.Log("warning", fmt.Sprintf("flush before %s failed (attempt %d/%d): %v", reason, attempt+1, flushRetryAttempts, err), "queue", q.name, q.name)
+		} else {
+			fmt.Printf("error flushing seal buffer before %s: %v\n", reason, err)
+		}
+	}
+	if logservice.LS != nil {
+		_ = logservice.LS.Log("error", fmt.Sprintf("aborting %s: flush did not succeed after retries", reason), "queue", q.name, q.name)
+	}
+	return err
+}
+
 // advanceToNextRound advances the queue to the next round.
 // For traversal/retry: force-flush seal buffer then reset cursor and advance (frontier is in DB).
 // For copy mode: flush seal buffer then reset cursor and advance.
@@ -1476,25 +1470,7 @@ func (q *Queue) advanceToNextRound() {
 	mode := q.GetMode()
 
 	if database != nil {
-		var err error
-		for attempt := 0; attempt < flushRetryAttempts; attempt++ {
-			if attempt > 0 {
-				time.Sleep(flushRetryBackoff)
-			}
-			err = database.Flush(context.Background())
-			if err == nil {
-				break
-			}
-			if logservice.LS != nil {
-				_ = logservice.LS.Log("warning", fmt.Sprintf("flush before round advance failed (attempt %d/%d): %v", attempt+1, flushRetryAttempts, err), "queue", q.name, q.name)
-			} else {
-				fmt.Println("error flushing seal buffer before round advance:", err)
-			}
-		}
-		if err != nil {
-			if logservice.LS != nil {
-				_ = logservice.LS.Log("error", "aborting round advance: flush did not succeed after retries", "queue", q.name, q.name)
-			}
+		if err := q.FlushSealAtBoundary("round advance"); err != nil {
 			return
 		}
 		sealedRound := q.GetRound()

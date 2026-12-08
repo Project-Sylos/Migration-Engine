@@ -6,8 +6,8 @@ package migration
 import (
 	"cmp"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
 )
 
 // newScalingContext builds the queue scaling context; an empty mode uses defaultMode.

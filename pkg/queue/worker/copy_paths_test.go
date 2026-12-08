@@ -4,11 +4,11 @@
 package worker
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 	"testing"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 func TestCopyTaskCreateBasenamePrefersDisplayName(t *testing.T) {

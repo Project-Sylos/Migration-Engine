@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
-	"codeberg.org/Sylos/Sylos-FS/pkg/credentials"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Sylos-FS/pkg/credentials"
 )
 
 // rateLimitReleaseJitterFrac is the max extra wait fraction added per worker so

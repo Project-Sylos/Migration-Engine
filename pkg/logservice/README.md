@@ -40,7 +40,7 @@ Sender
 ### Global logger
 
 ```go
-import "codeberg.org/Sylos/Migration-Engine/pkg/logservice"
+import "github.com/Project-Sylos/Migration-Engine/pkg/logservice"
 
 // mainDB is *db.DB from db.Open(); may be nil for UDP-only
 if err := logservice.InitGlobalLogger(mainDB, "127.0.0.1:8081", "info"); err != nil {

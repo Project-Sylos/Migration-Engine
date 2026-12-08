@@ -31,9 +31,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 // ExternalQueueMetrics contains user-facing metrics published to DB for API access.

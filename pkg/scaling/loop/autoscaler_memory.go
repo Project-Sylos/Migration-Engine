@@ -6,12 +6,12 @@ package loop
 import (
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/pull"
-	"codeberg.org/Sylos/Migration-Engine/pkg/memweight"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/memory"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/pull"
+	"github.com/Project-Sylos/Migration-Engine/pkg/memweight"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/memory"
 )
 
 const (

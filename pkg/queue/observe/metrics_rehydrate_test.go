@@ -6,7 +6,7 @@ package observe
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 func TestPhaseFamilyForMode(t *testing.T) {

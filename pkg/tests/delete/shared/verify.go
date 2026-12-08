@@ -8,8 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
 )
 
 // VerifySrcTreeEmpty returns an error if any file or subfolder exists under srcDir (the root itself may remain).

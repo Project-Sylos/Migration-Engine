@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/memweight"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/memweight"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 const (

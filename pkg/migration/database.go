@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	_ "codeberg.org/Sylos/Migration-Engine/pkg/queue/mode"
-	_ "codeberg.org/Sylos/Migration-Engine/pkg/queue/observe"
-	_ "codeberg.org/Sylos/Migration-Engine/pkg/queue/worker"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	_ "github.com/Project-Sylos/Migration-Engine/pkg/queue/mode"
+	_ "github.com/Project-Sylos/Migration-Engine/pkg/queue/observe"
+	_ "github.com/Project-Sylos/Migration-Engine/pkg/queue/worker"
 )
 
 // DatabaseConfig defines how the migration engine opens a per-migration store for a run or test.

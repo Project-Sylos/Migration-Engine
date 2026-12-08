@@ -6,8 +6,8 @@ package migration
 import (
 	"errors"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
 )
 
 // RunOverrides are optional per-run overrides applied over Config for retry sweeps, copy retry, and delete retry.

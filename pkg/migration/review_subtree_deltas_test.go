@@ -6,7 +6,7 @@ package migration
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 // Review mutations must return API deltas scaled by the write-scan Affected count,

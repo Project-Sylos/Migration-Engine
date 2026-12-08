@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue/observe"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/backend"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/softcap"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue/observe"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/backend"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/softcap"
 )
 
 type scaleUpTrigger int

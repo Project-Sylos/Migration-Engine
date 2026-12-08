@@ -9,9 +9,9 @@ import (
 	"os"
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/pull"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/pull"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 func TestApplyTraversalResumeRestoresRoundAndCursor(t *testing.T) {

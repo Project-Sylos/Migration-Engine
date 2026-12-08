@@ -7,17 +7,17 @@ import (
 	"context"
 	"time"
 
-	spectrafs "codeberg.org/Sylos/Sylos-FS/pkg/fs/spectra"
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	spectrafs "github.com/Project-Sylos/Sylos-FS/pkg/fs/spectra"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/memweight"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue/observe"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/backend"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/loop"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/memweight"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue/observe"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/backend"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/loop"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
 )
 
 const defaultAutoscalerInterval = 3 * time.Second

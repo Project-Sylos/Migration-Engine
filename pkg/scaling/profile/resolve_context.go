@@ -4,9 +4,9 @@
 package profile
 
 import (
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 // ActiveOperations returns FS operations performed by workers for this context.

@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-FS/pkg/cloud"
-	_ "codeberg.org/Sylos/Sylos-FS/pkg/fs/sftp"
-	sftpfs "codeberg.org/Sylos/Sylos-FS/pkg/fs/sftp"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Sylos-FS/pkg/cloud"
+	_ "github.com/Project-Sylos/Sylos-FS/pkg/fs/sftp"
+	sftpfs "github.com/Project-Sylos/Sylos-FS/pkg/fs/sftp"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // CredentialsFromEnv loads SFTP connection settings from SYLOS_SFTP_TEST_* env vars.

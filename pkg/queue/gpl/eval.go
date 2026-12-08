@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
-	pathgpl "codeberg.org/Sylos/go-path-linter/pkg/gpl"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
+	pathgpl "github.com/Project-Sylos/Go-Path-Linter/pkg/gpl"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // GPLTargetFromProvider maps a Sylos provider id to a GPL built-in target.

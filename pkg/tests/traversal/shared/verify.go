@@ -6,7 +6,7 @@ package shared
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
 )
 
 // PrintVerification prints the verification results in a formatted way.

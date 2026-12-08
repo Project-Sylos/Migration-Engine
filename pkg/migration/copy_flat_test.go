@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/pull"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/pull"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 const (
@@ -242,22 +242,34 @@ func TestRunCopyPhase_flatLayoutPass1FoldersBeforePass2(t *testing.T) {
 	src.fileData["src-"+flatCopyFile] = []byte("hello sample")
 
 	_, err = RunCopyPhase(CopyPhaseConfig{
-		PhaseRuntime: PhaseRuntime{WorkerCount: 2, MaxRetries: 1, SkipListener: true},
-		DB:           database,
-		SrcAdapter:   src,
-		DstAdapter:   dst,
+		PhaseRuntime: PhaseRuntime{
+			WorkerCount: 2, MaxRetries: 1, SkipListener: true,
+			Autoscaler: AutoscalerConfig{DisableAutoscaler: true},
+		},
+		DB:         database,
+		SrcAdapter: src,
+		DstAdapter: dst,
 	})
 	if err != nil {
 		t.Fatalf("RunCopyPhase: %v", err)
 	}
 
+	pendingFolders, err := stats.GetCopyCountAtDepth(database, 1, db.NodeTypeFolder, db.CopyStatusPending, false)
+	if err != nil {
+		t.Fatalf("pending folder count: %v", err)
+	}
 	for _, folder := range []string{flatCopyFolderA, flatCopyFolderB} {
-		c, err := stats.GetCopyCountAtDepth(database, 1, db.NodeTypeFolder, db.CopyStatusPending, true)
-		if err != nil {
-			t.Fatalf("pending folder count: %v", err)
+		src, srcErr := pull.GetNodeByPath(database, "SRC", "/"+folder)
+		srcStatus := "<missing>"
+		if src != nil {
+			srcStatus = src.CopyStatus
 		}
-		if c > 0 {
-			t.Fatalf("folder %q still pending (pending folder count=%d)", folder, c)
+		if pendingFolders > 0 {
+			t.Fatalf("folder copy still pending (count=%d) after RunCopyPhase; /%s src_copy_status=%s src_err=%v dst_ops=%v",
+				pendingFolders, folder, srcStatus, srcErr, dst.ops)
+		}
+		if src == nil || src.CopyStatus != db.CopyStatusSuccessful && src.CopyStatus != db.CopyStatusAlreadyExisted {
+			t.Fatalf("src folder /%s copy_status=%s want successful/already_existed (err=%v)", folder, srcStatus, srcErr)
 		}
 		state, err := pull.GetNodeByPath(database, "DST", "/"+folder)
 		if err != nil || state == nil {

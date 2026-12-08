@@ -4,7 +4,7 @@
 package profile
 
 import (
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // AdaptersForScaling holds fallback FS adapters when queue-local adapters are unset.

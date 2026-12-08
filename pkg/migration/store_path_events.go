@@ -8,12 +8,12 @@ import (
 	"fmt"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/pull"
-	queuegpl "codeberg.org/Sylos/Migration-Engine/pkg/queue/gpl"
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
-	"codeberg.org/Sylos/go-path-linter/pkg/gpl"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/pull"
+	queuegpl "github.com/Project-Sylos/Migration-Engine/pkg/queue/gpl"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/gpl"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // PathIssueMessage is one user-facing finding attached to a path issue row.

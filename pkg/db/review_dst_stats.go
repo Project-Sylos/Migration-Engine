@@ -6,7 +6,7 @@ package db
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // ApplyDeleteForestMutation marks a subtree skipped with ancestor poison and sibling promotion (skip=true),

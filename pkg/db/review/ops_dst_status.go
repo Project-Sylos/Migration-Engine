@@ -4,8 +4,8 @@
 package review
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 func effectiveDSTTraversalByID(d *db.DB, ids []string) (map[string]string, error) {

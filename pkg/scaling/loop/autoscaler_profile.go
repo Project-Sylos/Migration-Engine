@@ -4,8 +4,8 @@
 package loop
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/backend"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/backend"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
 )
 
 func (a *Autoscaler) refreshProfiles() {

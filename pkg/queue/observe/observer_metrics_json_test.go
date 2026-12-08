@@ -4,7 +4,7 @@
 package observe
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 	"encoding/json"
 	"testing"
 )

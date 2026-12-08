@@ -6,7 +6,7 @@ package worker
 import (
 	"sync/atomic"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 func setWorkerBusy(idle *atomic.Bool) {

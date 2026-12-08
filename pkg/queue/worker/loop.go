@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 // workerBase is the state every phase worker shares.

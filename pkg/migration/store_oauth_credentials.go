@@ -6,7 +6,7 @@ package migration
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/oauth"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/oauth"
 )
 
 func (s *migrationStore) UpsertOAuthCredentials(connectionID string, credsJSON []byte) error {

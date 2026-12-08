@@ -6,7 +6,7 @@ package softcap
 import (
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue/observe"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue/observe"
 )
 
 func MaxRateLimitedUntilForQueues(internal map[string]observe.InternalMetricsSnapshot, queues []string) time.Time {

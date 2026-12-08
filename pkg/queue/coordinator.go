@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"sync"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
 )
 
 // QueueCoordinator manages round advancement gates for dual-BFS traversal.

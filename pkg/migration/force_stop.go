@@ -11,8 +11,8 @@ import (
 	"syscall"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue/observe"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue/observe"
 )
 
 func mergeWaitContexts(primary context.Context, shutdown context.Context) (context.Context, context.CancelFunc) {

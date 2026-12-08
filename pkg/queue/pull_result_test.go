@@ -41,7 +41,7 @@ func TestRoundHasCountedPull(t *testing.T) {
 	}
 }
 
-func TestDequeuePendingDoesNotDropOldRoundTasks(t *testing.T) {
+func TestLeaseAdmitOnceDoesNotDropOldRoundTasks(t *testing.T) {
 	q := NewQueue("src", 3, 1, nil, nil)
 	q.mu.Lock()
 	q.round = 3
@@ -49,12 +49,18 @@ func TestDequeuePendingDoesNotDropOldRoundTasks(t *testing.T) {
 	q.pendingBuff = append(q.pendingBuff, task)
 	q.mu.Unlock()
 
-	leased := q.dequeuePending()
-	if leased == nil {
-		t.Fatal("expected to lease buffered task from prior round")
+	leased := q.leaseAdmitOnce(1)
+	if len(leased) != 1 {
+		t.Fatalf("expected to lease buffered task from prior round, got %d", len(leased))
 	}
-	if leased.ID != "folder-1" || leased.Round != 2 {
-		t.Fatalf("unexpected leased task: %+v", leased)
+	if leased[0].ID != "folder-1" || leased[0].Round != 2 {
+		t.Fatalf("unexpected leased task: %+v", leased[0])
+	}
+	if !q.HasInProgress("folder-1") {
+		t.Fatal("lease admit must mark in-progress under the same lock as the pendingBuff pop")
+	}
+	if q.GetPendingCount() != 0 {
+		t.Fatalf("pendingBuff should be empty after admit, got %d", q.GetPendingCount())
 	}
 }
 

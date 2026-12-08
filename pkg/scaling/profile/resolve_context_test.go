@@ -6,7 +6,7 @@ package profile
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 func TestResolveOperationProfileCopyPass1(t *testing.T) {

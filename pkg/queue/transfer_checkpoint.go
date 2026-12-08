@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"io"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/checkpoint"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/checkpoint"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // TransferAbandonMode selects what happens after persisting a checkpoint on cooperative abandon.

@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // ModeKind selects which mode-package hook to invoke on Queue.

@@ -7,9 +7,9 @@ import (
 	"context"
 	"time"
 
-	fstypes "codeberg.org/Sylos/Sylos-FS/pkg/types"
+	fstypes "github.com/Project-Sylos/Sylos-FS/pkg/types"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 // ScalingEvent describes one knob change for tests and logs.

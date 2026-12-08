@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/migration"
-	"codeberg.org/Sylos/Migration-Engine/pkg/tests/sftptest"
-	"codeberg.org/Sylos/Sylos-FS/pkg/cloud"
+	"github.com/Project-Sylos/Migration-Engine/pkg/migration"
+	"github.com/Project-Sylos/Migration-Engine/pkg/tests/sftptest"
+	"github.com/Project-Sylos/Sylos-FS/pkg/cloud"
 )
 
 // SetupSftpTest assembles an SFTP-backed migration configuration for traversal tests.

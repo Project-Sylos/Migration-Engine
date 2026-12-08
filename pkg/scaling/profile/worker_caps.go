@@ -4,7 +4,7 @@
 package profile
 
 import (
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 // AbsoluteMaxWorkers is the hard safety rail for user/API MaxWorkers overrides.

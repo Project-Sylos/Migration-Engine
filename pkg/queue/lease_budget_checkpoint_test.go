@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/checkpoint"
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/checkpoint"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 func setRoundStatsCounts(q *Queue, round, expected, completed, failed int) {

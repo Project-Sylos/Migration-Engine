@@ -3,7 +3,7 @@
 
 package stats
 
-import "codeberg.org/Sylos/Migration-Engine/pkg/db"
+import "github.com/Project-Sylos/Migration-Engine/pkg/db"
 
 // SelectedPopulation chooses which SRC rows Folders/Files/Selected size represent
 // on Path Review. Pending = still queued for the next action; Eligible = full

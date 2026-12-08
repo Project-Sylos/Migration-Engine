@@ -6,8 +6,8 @@ package failurelog_test
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/failurelog"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/failurelog"
 )
 
 func TestAttachTaskFailureLogAndFlush(t *testing.T) {

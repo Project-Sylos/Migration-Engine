@@ -7,8 +7,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	pathgpl "codeberg.org/Sylos/go-path-linter/pkg/gpl"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	pathgpl "github.com/Project-Sylos/Go-Path-Linter/pkg/gpl"
 )
 
 func TestApplyGPLToSRCChildren_setsStateAndCollision(t *testing.T) {

@@ -6,9 +6,9 @@ package queue
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
 )
 
 // FinalizeCopyWorkAfterTraversalRoundAdvance catches up copy-work progress stats for the round

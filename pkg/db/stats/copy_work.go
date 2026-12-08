@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // ReadSealedWorkTotals reads O(1) sealed work cumulatives for the given stats keys.

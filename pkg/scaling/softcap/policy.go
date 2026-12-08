@@ -7,7 +7,7 @@ import (
 	"math"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/profile"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/profile"
 )
 
 const interOpClearThreshold = time.Millisecond // below this, clear delay and hand off to worker scale-up

@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/failurelog"
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/failurelog"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 // PassPhase describes a two-pass (folders, then files) forward-BFS phase. Copy and delete
@@ -72,6 +72,10 @@ func CheckPassCompletion(q *queue.Queue, currentRound int, p PassPhase) bool {
 	}
 
 	if q.GetCopyPass() == 1 {
+		// Pass switch resets the round; drain seal first (same boundary policy as round advance).
+		if err := q.FlushSealAtBoundary("pass switch"); err != nil {
+			return false
+		}
 		// Pass 1 (folders) done - switch to pass 2 (files); find starting round
 		q.SetCopyPass(2)
 		q.ResetRoundStatsCompleted()

@@ -12,8 +12,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/memweight"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/memweight"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // Options configures Badger-only per-migration open (no Duck catalog).

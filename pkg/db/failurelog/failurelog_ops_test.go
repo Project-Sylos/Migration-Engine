@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/failurelog"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/failurelog"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 func TestFailureLogOpsStore(t *testing.T) {

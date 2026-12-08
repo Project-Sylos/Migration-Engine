@@ -8,7 +8,7 @@ import (
 	"sort"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // DBOpAgg is one rolled-up timing row for an op name.

@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
-	queuegpl "codeberg.org/Sylos/Migration-Engine/pkg/queue/gpl"
-	"codeberg.org/Sylos/go-path-linter/pkg/gpl"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
+	queuegpl "github.com/Project-Sylos/Migration-Engine/pkg/queue/gpl"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/gpl"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // RematchPendingGPLCollisions upgrades soft pending proposals whose cleaned /

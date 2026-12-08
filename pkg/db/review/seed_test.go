@@ -6,7 +6,7 @@ package review
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 // seedReviewTree writes SRC/DST nodes and optional id_map rows into Badger.

@@ -3,7 +3,7 @@
 
 package db
 
-import "codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+import "github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 
 func addReviewDelta(dst []ReviewStatsDelta, key string, delta int64) []ReviewStatsDelta {
 	if key == "" || delta == 0 {

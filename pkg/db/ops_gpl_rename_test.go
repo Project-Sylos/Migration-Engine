@@ -6,7 +6,7 @@ package db
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 func TestApplyNodeRename_updatesDisplayPathAndTrigams(t *testing.T) {

@@ -6,7 +6,7 @@ package review
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 func TestListMergedReviewDiffsSingleQueryPreservesTotalPastOffset(t *testing.T) {

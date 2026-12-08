@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"codeberg.org/Sylos/Sylos-FS/pkg/types"
+	"github.com/Project-Sylos/Sylos-FS/pkg/types"
 )
 
 // Scaling mode strings for operation-based autoscaler profile resolution.
@@ -221,21 +221,21 @@ func (q *Queue) SetTargetWorkerCount(target int) error {
 			switch q.pool.kind {
 			case PoolCopy:
 				if workerHooks.NewCopyWorker == nil {
-					return fmt.Errorf("copy worker factory not registered: import codeberg.org/Sylos/Migration-Engine/pkg/queue/worker")
+					return fmt.Errorf("copy worker factory not registered: import github.com/Project-Sylos/Migration-Engine/pkg/queue/worker")
 				}
 				w := workerHooks.NewCopyWorker(workerID, q, q.pool.copySrcAdapter, q.pool.copyDstAdapter, shutdownCtx, workerCtx, &h.idle, &h.retire)
 				q.workers = append(q.workers, w)
 				go w.Run()
 			case PoolDelete:
 				if workerHooks.NewDeleteWorker == nil {
-					return fmt.Errorf("delete worker factory not registered: import codeberg.org/Sylos/Migration-Engine/pkg/queue/worker")
+					return fmt.Errorf("delete worker factory not registered: import github.com/Project-Sylos/Migration-Engine/pkg/queue/worker")
 				}
 				w := workerHooks.NewDeleteWorker(workerID, q, q.pool.deleteSrcAdapter, shutdownCtx, workerCtx, &h.idle, &h.retire)
 				q.workers = append(q.workers, w)
 				go w.Run()
 			case PoolTraversal:
 				if workerHooks.NewTraversalWorker == nil {
-					return fmt.Errorf("traversal worker factory not registered: import codeberg.org/Sylos/Migration-Engine/pkg/queue/worker")
+					return fmt.Errorf("traversal worker factory not registered: import github.com/Project-Sylos/Migration-Engine/pkg/queue/worker")
 				}
 				w := workerHooks.NewTraversalWorker(workerID, q, q.pool.traversalAdapter, q.name, shutdownCtx, workerCtx, &h.idle, &h.retire)
 				q.workers = append(q.workers, w)

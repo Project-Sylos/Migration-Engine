@@ -3,7 +3,7 @@
 
 package queue
 
-import "codeberg.org/Sylos/Migration-Engine/pkg/memweight"
+import "github.com/Project-Sylos/Migration-Engine/pkg/memweight"
 
 // SetMemWeightLedger attaches the shared ledger (nil clears).
 // Call before workers start; the pointer is read without q.mu.

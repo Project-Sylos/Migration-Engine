@@ -3,7 +3,7 @@
 
 package mode
 
-import "codeberg.org/Sylos/Migration-Engine/pkg/queue"
+import "github.com/Project-Sylos/Migration-Engine/pkg/queue"
 
 func init() {
 	queue.RegisterModeHooks(queue.ModeHooks{

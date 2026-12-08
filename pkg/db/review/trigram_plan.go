@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/filter"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/filter"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // containsNeedlesFromFilter returns text needles for name/path Query and ruleset

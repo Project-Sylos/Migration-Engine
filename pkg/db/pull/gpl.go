@@ -6,8 +6,8 @@ package pull
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // ListNodesGPLKeyset returns nodes at depth whose gpl_status matches statusFilter

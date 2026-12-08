@@ -6,8 +6,8 @@ package migration
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 func TestSeedQueueCountersFromDB(t *testing.T) {

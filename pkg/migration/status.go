@@ -6,8 +6,8 @@ package migration
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
 )
 
 // MigrationStatus summarizes the current state of a migration in the database.

@@ -9,11 +9,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/stats"
-	"codeberg.org/Sylos/Migration-Engine/pkg/logservice"
-	"codeberg.org/Sylos/Migration-Engine/pkg/memweight"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/stats"
+	"github.com/Project-Sylos/Migration-Engine/pkg/logservice"
+	"github.com/Project-Sylos/Migration-Engine/pkg/memweight"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 // ============================================================================
@@ -1192,8 +1192,8 @@ func (q *Queue) StateSnapshot() QueueStateSnapshot {
 	}
 }
 
-func (q *Queue) recordDequeueSkip(reason string, currentRound int) {
-	q.mu.Lock()
+// recordDequeueSkipLocked bumps dequeue skip counters. Caller must hold q.mu.
+func (q *Queue) recordDequeueSkipLocked(reason string) (shouldLog bool, queueRound int, state QueueState, workers, pendingBuf, inProgress int, oldRoundSkips, emptyIDSkips, inProgressSkips int64) {
 	switch reason {
 	case "old_round":
 		q.dequeueSkipOldRound++
@@ -1202,15 +1202,14 @@ func (q *Queue) recordDequeueSkip(reason string, currentRound int) {
 	case "already_in_progress":
 		q.dequeueSkipInProgress++
 	}
-	shouldLog := false
-	queueRound := q.round
-	state := q.state
-	workers := len(q.workers)
-	pendingBuf := len(q.pendingBuff)
-	inProgress := len(q.inProgress)
-	oldRoundSkips := q.dequeueSkipOldRound
-	emptyIDSkips := q.dequeueSkipEmptyID
-	inProgressSkips := q.dequeueSkipInProgress
+	queueRound = q.round
+	state = q.state
+	workers = len(q.workers)
+	pendingBuf = len(q.pendingBuff)
+	inProgress = len(q.inProgress)
+	oldRoundSkips = q.dequeueSkipOldRound
+	emptyIDSkips = q.dequeueSkipEmptyID
+	inProgressSkips = q.dequeueSkipInProgress
 	if q.name == "dst" && q.coordinator != nil && q.coordinator.IsCompleted("src") {
 		now := time.Now()
 		if q.dequeueDebugLastLogAt.IsZero() || now.Sub(q.dequeueDebugLastLogAt) >= 2*time.Second {
@@ -1221,11 +1220,7 @@ func (q *Queue) recordDequeueSkip(reason string, currentRound int) {
 			q.dequeueSkipInProgress = 0
 		}
 	}
-	q.mu.Unlock()
-	if shouldLog {
-		fmt.Printf("[dequeue-skip] queue=%s currentRound=%d queueRound=%d state=%s workers=%d pendingBuf=%d inProgress=%d oldRound=%d emptyID=%d alreadyInProgress=%d\n",
-			q.name, currentRound, queueRound, state, workers, pendingBuf, inProgress, oldRoundSkips, emptyIDSkips, inProgressSkips)
-	}
+	return shouldLog, queueRound, state, workers, pendingBuf, inProgress, oldRoundSkips, emptyIDSkips, inProgressSkips
 }
 
 // MarkUserCancelled records a Progress Monitor cancel so this node cannot be
@@ -1289,49 +1284,48 @@ func (q *Queue) Add(task *TaskBase) bool {
 	return true
 }
 
-// dequeuePending atomically dequeues a task from the pending buffer
-func (q *Queue) dequeuePending() *TaskBase {
-	for {
-		q.mu.Lock()
-		if len(q.pendingBuff) == 0 {
-			q.mu.Unlock()
-			return nil
+// leaseAdmitOnce pops up to maxN pending tasks and marks each in-progress under one lock.
+// Prefer this over a bare pendingBuff pop so completion checks never see a floating lease.
+func (q *Queue) leaseAdmitOnce(maxN int) []*TaskBase {
+	if maxN <= 0 {
+		maxN = 1
+	}
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	out := make([]*TaskBase, 0, maxN)
+	for len(out) < maxN {
+		task := q.popPendingAdmitLocked()
+		if task == nil {
+			break
 		}
+		out = append(out, task)
+	}
+	return out
+}
+
+// popPendingAdmitLocked pops one pending task and records it in-progress.
+// Empty / cancelled / already-in-progress entries are skipped (not left floating).
+// Caller must hold q.mu. Old-round buffered tasks are still leased.
+func (q *Queue) popPendingAdmitLocked() *TaskBase {
+	for len(q.pendingBuff) > 0 {
 		task := q.pendingBuff[0]
 		q.pendingBuff = q.pendingBuff[1:]
-		nodeID := task.ID
-		if nodeID == "" {
-			// With deterministic IDs, task.ID should always be pre-computed
-			// Skip this task and log an error
-			if logservice.LS != nil {
-				err := logservice.LS.Log("error",
-					"dequeuePending found task with empty ID - this indicates a bug in ID generation",
-					"queue", q.name, q.name)
-				if err != nil {
-					fmt.Println("error logging", err)
-				}
-			}
-			q.mu.Unlock()
-			q.recordDequeueSkip("empty_id", 0)
+		if task == nil || task.ID == "" {
+			q.recordDequeueSkipLocked("empty_id")
 			continue
 		}
-
-		// Check if task is for current or future round
-		currentRound := q.round
-		// Check if already in progress
-		_, inProgress := q.inProgress[nodeID]
-		_, cancelled := q.userCancelled[nodeID]
-		q.mu.Unlock()
-
-		// Lease tasks even when task.Round < queue round (buffered work from before round advance).
-		if inProgress {
-			q.recordDequeueSkip("already_in_progress", currentRound)
+		if _, exists := q.inProgress[task.ID]; exists {
+			q.recordDequeueSkipLocked("already_in_progress")
 			continue
 		}
-		if cancelled {
+		if _, cancelled := q.userCancelled[task.ID]; cancelled {
 			continue
 		}
-
+		task.Locked = true
+		task.LeaseTime = time.Now()
+		q.noteLeaseMove(task)
+		q.addInProgressLocked(task.ID, task, "")
 		return task
 	}
+	return nil
 }

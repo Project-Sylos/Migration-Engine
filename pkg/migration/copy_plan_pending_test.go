@@ -6,7 +6,7 @@ package migration
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 func TestGetPathReviewStatsForView_copyPlanWhileAwaitingTraversalReview(t *testing.T) {

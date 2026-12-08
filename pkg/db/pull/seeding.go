@@ -6,7 +6,7 @@ package pull
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 // InsertRootNode inserts the root node (path "/", depth 0) as metadata only, then emits initial status event(s).

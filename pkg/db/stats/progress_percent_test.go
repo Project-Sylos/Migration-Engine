@@ -3,7 +3,7 @@ package stats
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 func TestDeterministicProgressPercent(t *testing.T) {

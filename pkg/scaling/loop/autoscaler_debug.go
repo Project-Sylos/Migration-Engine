@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/softcap"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/softcap"
 )
 
 func (a *Autoscaler) debugAutoscalerPrint(msg string) {

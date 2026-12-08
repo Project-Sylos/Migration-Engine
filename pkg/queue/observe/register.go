@@ -6,7 +6,7 @@ package observe
 import (
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/queue"
+	"github.com/Project-Sylos/Migration-Engine/pkg/queue"
 )
 
 func init() {

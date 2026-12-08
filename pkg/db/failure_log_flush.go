@@ -6,7 +6,7 @@ package db
 import (
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 func taskFailureLog(e StatusEvent, defaultQueue string) (opsdb.LogRecord, bool) {

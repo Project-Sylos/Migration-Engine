@@ -6,7 +6,7 @@ package migration
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 // GetDBOpsReport returns seal buffer telemetry and recent DB op timing samples.

@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/filterapply"
-	"codeberg.org/Sylos/Migration-Engine/pkg/db/review"
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/filterapply"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db/review"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
 )
 
 func TestApplySearchExclusionOpsPagesPastPageSize(t *testing.T) {

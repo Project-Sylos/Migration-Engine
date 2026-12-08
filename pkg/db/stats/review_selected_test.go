@@ -6,7 +6,7 @@ package stats
 import (
 	"testing"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/db"
+	"github.com/Project-Sylos/Migration-Engine/pkg/db"
 )
 
 func TestOverlayReviewSelected_copyEligibleVsPending(t *testing.T) {

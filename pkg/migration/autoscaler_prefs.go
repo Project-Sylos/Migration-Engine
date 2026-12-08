@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"sync"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/opsdb"
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling/loop"
+	"github.com/Project-Sylos/Migration-Engine/pkg/opsdb"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling/loop"
 )
 
 // Advanced-panel overlays stay in memory while a phase is running.

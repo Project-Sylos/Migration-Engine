@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"codeberg.org/Sylos/Migration-Engine/pkg/scaling"
+	"github.com/Project-Sylos/Migration-Engine/pkg/scaling"
 )
 
 func TestAutoscalerConfig_Resolve_defaultsOn(t *testing.T) {
